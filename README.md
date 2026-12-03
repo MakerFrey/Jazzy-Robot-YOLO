@@ -194,5 +194,5 @@ Development environment utilized Windows 11 Visual Studio Code and Ubuntu 24.04 
   ```
 
 ## Contributors
-[MakerFrey](https://github.com/MakerFrey)
-[Jack Crawford](https://github.com/jcrawford14200)
+- [MakerFrey](https://github.com/MakerFrey)
+- [Jack Crawford](https://github.com/jcrawford14200)
