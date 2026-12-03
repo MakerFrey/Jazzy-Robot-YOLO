@@ -1,0 +1,164 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="sim_world">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Ambient light settings -->
+    <scene>
+      <ambient>0.65 0.65 0.65 1</ambient>
+      <background>0.96 0.93 0.85 1</background>
+      <shadows>false</shadows>
+    </scene>
+
+    <!-- Gazebo Harmonic Core -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- Sun shine cast -->
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>-5 0 10 0 0 0</pose>
+      <diffuse>0.95 0.95 0.95 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>0.5 -0.2 -0.85</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+          <material>
+            <ambient>0.75 0.75 0.75 1</ambient>
+            <diffuse>0.75 0.75 0.75 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Pedastal Objects -->
+    <model name="pedestal_0">
+      <static>true</static>
+      <pose>2.55 0.0 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.4 0.5 0.5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.4 0.5 0.5</size></box></geometry>
+          <material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="pedestal_1">
+      <static>true</static>
+      <pose>2.2 1.8 0.25 0 0 0.6857</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.4 0.5 0.5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.4 0.5 0.5</size></box></geometry>
+          <material><ambient>0.55 0.65 0.7 1</ambient><diffuse>0.55 0.65 0.7 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="pedestal_2">
+      <static>true</static>
+      <pose>2.2 -1.8 0.25 0 0 -0.6857</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.4 0.5 0.5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.4 0.5 0.5</size></box></geometry>
+          <material><ambient>0.7 0.6 0.55 1</ambient><diffuse>0.7 0.6 0.55 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="pedestal_3">
+      <static>true</static>
+      <pose>-2.5 0.0 0.25 0 0 3.14159</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.4 0.5 0.5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.4 0.5 0.5</size></box></geometry>
+          <material><ambient>0.6 0.7 0.6 1</ambient><diffuse>0.6 0.7 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- AprilTags  -->
+    <include>
+      <uri>model://Apriltag36_11_00000</uri>
+      <name>apriltag_0</name>
+      <pose>2.34 0.0 0.18 0 -1.5708 0</pose>
+    </include>
+
+    <include>
+      <uri>model://Apriltag36_11_00001</uri>
+      <name>apriltag_1</name>
+      <pose>2.037 1.667 0.18 0 -1.5708 0.6857</pose>
+    </include>
+
+    <include>
+      <uri>model://Apriltag36_11_00002</uri>
+      <name>apriltag_2</name>
+      <pose>2.037 -1.667 0.18 0 -1.5708 -0.6857</pose>
+    </include>
+
+    <include>
+      <uri>model://Apriltag36_11_00003</uri>
+      <name>apriltag_3</name>
+      <pose>-2.29 0.0 0.18 0 -1.5708 3.14159</pose>
+    </include>
+
+    <!-- YOLO Gazebo Objects -->
+    <!-- Stop sign location-->
+    <include>
+      <uri>model://stop_sign</uri>
+      <name>stop_sign_target</name>
+      <pose>2.45 0.50 0 0 0 0</pose>
+    </include>
+
+    <!-- Fire hydrant Location -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Fire hydrant/3</uri>
+      <name>fire_hydrant_target</name>
+      <pose>2.45 -0.55 0.0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Standing person</uri>
+      <name>person_target</name>
+      <pose>3.2 -1.2 0.0 0 0 -1.5708</pose>
+    </include>
+
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Office Chair</uri>
+      <name>chair_target</name>
+      <pose>-1.8 1.5 0.0 0 0 0</pose>
+    </include>
+    <!-- Fifth tag beside hydrant for paired approach -->
+    <model name="tag_4_stand">
+      <static>true</static>
+      <pose>2.30 -0.78 0.10 0 0 0</pose>
+      <link name="stand">
+        <collision name="collision"><geometry><box><size>0.08 0.22 0.20</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.08 0.22 0.20</size></box></geometry></visual>
+      </link>
+    </model>
+    <include>
+      <uri>model://Apriltag36_11_00004</uri>
+      <pose>2.25 -0.78 0.18 0 -1.5708 0</pose>
+    </include>
+
+  </world>
+</sdf>

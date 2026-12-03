@@ -1,0 +1,5 @@
+Video 1:
+
+A: ros2 launch jazzy_robot sim.launch.py
+B: ros2 topic pub --use-sim-time -r 10 -t 20 -w 1 diff_drive_controller/cmd_vel geometry_msgs/msg/TwistStamped '{header: auto, twist: {linear: {x: 0.15}, angular: {z: 0.30}}}'
+  					

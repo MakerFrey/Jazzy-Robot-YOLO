@@ -1,0 +1,59 @@
+Video 2:
+
+A: ros2 launch jazzy_robot sim.launch.py
+
+E: ros2 topic echo /detections --no-daemon
+
+B: pose_robot 0 0 0
+B: pose_robot 0.65 0.53 0.686
+B: pose_robot 0.65 -0.53 -0.686
+B: pose_robot 0 0 3.142  
+
+B: pose_robot 0 0 0
+E: Ctrl + C
+E: ros2 run tf2_ros tf2_echo base_link tag_0 --ros-args -p use_sim_time:=true
+E: Ctrl + C
+
+
+# Angle
+B: pose_robot 0 0 0.20
+E: ros2 run rqt_plot rqt_plot /pid/angular_error/data /pid/linear_error/data
+C: ros2 run jazzy_robot pid_node --ros-args -p use_sim_time:=true \
+  -p kp_lin:=0.0 -p ki_lin:=0.0 -p kd_lin:=0.0 \
+  -p kp_ang:=1.5 -p ki_ang:=0.0 -p kd_ang:=0.10
+C: Ctrl + C
+
+
+# Distance
+B: pose_robot 0 0 0
+C: ros2 run jazzy_robot pid_node --ros-args -p use_sim_time:=true \
+  -p target_distance:=0.80 \
+  -p kp_ang:=0.0 -p ki_ang:=0.0 -p kd_ang:=0.0 \
+  -p kp_lin:=0.45 -p ki_lin:=0.0 -p kd_lin:=0.0
+C: Ctrl + C
+
+
+# Both
+B: pose_robot 0 0 0.20
+C: ros2 run jazzy_robot pid_node --ros-args -p use_sim_time:=true \
+  -p target_distance:=0.80 \
+  -p kp_ang:=1.5 -p ki_ang:=0.0 -p kd_ang:=0.10 \
+  -p kp_lin:=0.45 -p ki_lin:=0.0 -p kd_lin:=0.0
+C: Ctrl + C
+E: Ctrl + C
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

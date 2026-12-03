@@ -1,0 +1,4 @@
+[submodule "gazebo_apriltag_harmonic"]
+	path = gazebo_apriltag_harmonic
+	url = https://github.com/rickarmstrong/gazebo_apriltag.git
+	branch = harmonic

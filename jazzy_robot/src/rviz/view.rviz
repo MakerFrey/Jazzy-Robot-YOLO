@@ -1,0 +1,107 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: Grid
+      Plane Cell Count: 20
+      Cell Size: 0.5
+      Reference Frame: <Fixed Frame>
+
+    - Alpha: 1
+      Class: rviz_default_plugins/RobotModel
+      Collision Enabled: false
+      Description File: ""
+      Description Source: Topic
+      Description Topic:
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot_description
+      Enabled: true
+      Name: RobotModel
+      Visual Enabled: true
+
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Name: TF
+      Show Axes: true
+      Show Names: true
+      Show Arrows: false
+      Marker Scale: 0.25
+      Frame Timeout: 5
+      Frames:
+        All Enabled: false
+        odom:
+          Value: true
+        base_link:
+          Value: true
+        chassis:
+          Value: false
+        camera_link:
+          Value: false
+        camera_optical_link:
+          Value: true
+        wheel_front_left:
+          Value: false
+        wheel_front_right:
+          Value: false
+        wheel_rear_left:
+          Value: false
+        wheel_rear_right:
+          Value: false
+        tag_0:
+          Value: true
+        tag_1:
+          Value: true
+        tag_2:
+          Value: true
+        tag_3:
+          Value: true
+        tag_4:
+          Value: true
+
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: Raw Camera
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /camera/image_raw
+
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: YOLO Centroid Feed
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /yolo/image_annotated
+
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: odom
+    Frame Rate: 30
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 2.0
+      Focal Point:
+        X: 0.8
+        Y: 0.0
+        Z: 0.15
+      Pitch: 0.45
+      Yaw: 3.14
+Window Geometry:
+  Height: 900
+  Width: 1440

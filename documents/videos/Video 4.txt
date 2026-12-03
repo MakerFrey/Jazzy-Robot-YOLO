@@ -1,0 +1,33 @@
+Video 4:
+
+A: ros2 launch jazzy_robot sim.launch.py
+
+B:
+yolo_class 10
+pose_robot 0.34 0 0
+timeout 10s ros2 topic echo /detections --once --no-daemon 
+timeout 10s ros2 topic echo /yolo/target_centroid --once --no-daemon
+
+E:
+ros2 run jazzy_robot compare_tag --ros-args \
+     -p use_sim_time:=true \
+     -p target_tag_id:=4 \
+     -p target_tag_frame:=tag_4 \
+     -p output_csv:="$JAZZY_YOLO_WS/logger/tag4-take01.csv"
+
+# Start of Video
+C:
+ros2 run jazzy_robot pid_node --ros-args \
+     -p use_sim_time:=true \
+     -p target_tag_id:=4 \
+     -p target_tag_frame:=tag_4 \
+     -p target_distance:=1.55
+
+B: 
+awk -F, 'NR==1 {print; next} $3==1 && $5==1 {print; if (++n==5) exit}' \
+     "$JAZZY_YOLO_WS/logger/tag4-take01.csv"
+
+C: Ctrl+C
+E: Ctrl+C
+D: Ctrl+C
+A: Ctrl+C
