@@ -82,7 +82,7 @@ With YOLO11n running, `ros2 topic hz` measured each stream. The table uses the f
 | `/camera/image_raw` | **12.740 Hz** | 47-109 ms | 10.90 ms | 100 |
 | `/detections` | **9.896 Hz** | 4-382 ms | 94.12 ms| 100 |
 | `/yolo/image_annotated` | **0.866 Hz** | 831-1590 ms | 206.15 ms | 11 |
-| `yolo/target_centroid` | **0.715 Hz** | 948-1971 ms | 350.39 ms | 9 |
+| `/yolo/target_centroid` | **0.715 Hz** | 948-1971 ms | 350.39 ms | 9 |
 
 
 ### YOLO11n Detection Performance
